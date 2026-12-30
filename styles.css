@@ -69,6 +69,7 @@
   --sky: #0369a1;
   --violet: #6d28d9;
   --teal: #0f766e;
+  --amber: #d97706;
 
   --btn-primary-bg: linear-gradient(135deg, #0284c7 0%, #2563eb 56%, #059669 100%);
   --btn-primary-text: #ffffff;
@@ -924,12 +925,14 @@ button {
 .accent-sky { --accent: #60a5fa; --accent-rgb: 96, 165, 250; }
 .accent-violet { --accent: #a78bfa; --accent-rgb: 167, 139, 250; }
 .accent-teal { --accent: #2dd4bf; --accent-rgb: 45, 212, 191; }
+.accent-amber { --accent: #fbbf24; --accent-rgb: 251, 191, 36; }
 
 :root[data-theme="light"] .accent-azure { --accent: #0284c7; --accent-rgb: 2, 132, 199; }
 :root[data-theme="light"] .accent-emerald { --accent: #059669; --accent-rgb: 5, 150, 105; }
 :root[data-theme="light"] .accent-sky { --accent: #2563eb; --accent-rgb: 37, 99, 235; }
 :root[data-theme="light"] .accent-violet { --accent: #6d28d9; --accent-rgb: 109, 40, 217; }
 :root[data-theme="light"] .accent-teal { --accent: #0f766e; --accent-rgb: 15, 118, 110; }
+:root[data-theme="light"] .accent-amber { --accent: #d97706; --accent-rgb: 217, 119, 6; }
 
 .card-glow {
   position: absolute;
@@ -1235,6 +1238,7 @@ button {
 .dot-sky { background: #60a5fa; box-shadow: 0 0 10px rgba(96, 165, 250, 0.7); }
 .dot-violet { background: #a78bfa; box-shadow: 0 0 10px rgba(167, 139, 250, 0.7); }
 .dot-teal { background: #2dd4bf; box-shadow: 0 0 10px rgba(45, 212, 191, 0.7); }
+.dot-amber { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.7); }
 
 .node-copy {
   display: flex;
@@ -1551,10 +1555,6 @@ html.js .reveal.is-visible {
     grid-column: span 1;
   }
 
-  .span-3:first-child {
-    grid-column: span 2;
-  }
-
   .arch-layout {
     grid-template-columns: 1fr;
   }
@@ -1615,10 +1615,6 @@ html.js .reveal.is-visible {
   .principles-grid,
   .footer-inner {
     grid-template-columns: 1fr;
-  }
-
-  .span-3:first-child {
-    grid-column: span 1;
   }
 
   .arch-tier {

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#070b14" id="meta-theme-color" />
   <meta name="color-scheme" content="dark light" />
   <title>PJ Lammertyn — Security-Opinionated Open-Source Healthcare &amp; Ops Tools</title>
-  <meta name="description" content="Pieter-Jan Lammertyn builds and shares security-opinionated, open-source tools primarily aimed at non-profit healthcare: Joy Connect, cow-fus, Tier2 Support, Tier-Drop, and Buddha-CMS." />
+  <meta name="description" content="Pieter-Jan Lammertyn builds and shares security-opinionated, open-source tools primarily aimed at non-profit healthcare: Joy Connect, cow-fus, Tier2 Support, Tier-Drop, Buddha-CMS, and db-vitals." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pjlammertyn.github.io/" />
   <meta property="og:title" content="PJ Lammertyn — Open-Source Healthcare &amp; Security Engineering" />
@@ -132,11 +132,11 @@
           <dl class="hero-stats" aria-label="Quick highlights">
             <div class="stat-item">
               <dt>Active Flagships</dt>
-              <dd>5</dd>
+              <dd>6</dd>
             </div>
             <div class="stat-item">
               <dt>Public Repos</dt>
-              <dd id="stat-public-repos">17</dd>
+              <dd id="stat-public-repos">18</dd>
             </div>
             <div class="stat-item">
               <dt>Core Philosophy</dt>
@@ -165,6 +165,7 @@
             <button class="console-tab" role="tab" aria-selected="false" data-console-tab="tier2-support" type="button">tier2-support</button>
             <button class="console-tab" role="tab" aria-selected="false" data-console-tab="tier-drop" type="button">tier-drop</button>
             <button class="console-tab" role="tab" aria-selected="false" data-console-tab="buddha-cms" type="button">buddha-cms</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-console-tab="db-vitals" type="button">db-vitals</button>
           </div>
 
           <div class="console-progress" aria-hidden="true">
@@ -205,13 +206,13 @@
             <span class="eyebrow">Active Projects</span>
             <h2 id="projects-heading">Open-source systems built for real clinical &amp; enterprise pressure.</h2>
             <p class="section-subtitle">
-              From HL7/FHIR/DICOM message pipelines and tap-and-go clinical carts to hardened multi-VLAN remote support, zero-knowledge Tier 0–2 transfers, and schema-driven publishing.
+              From HL7/FHIR/DICOM message pipelines and tap-and-go clinical carts to hardened multi-VLAN remote support, zero-knowledge Tier 0–2 transfers, database performance diagnostics, and schema-driven publishing.
             </p>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter projects by category">
-            <button class="filter-pill is-active" data-filter="all" type="button">All <span class="filter-count">5</span></button>
+            <button class="filter-pill is-active" data-filter="all" type="button">All <span class="filter-count">6</span></button>
             <button class="filter-pill" data-filter="healthcare" type="button">Healthcare <span class="filter-count">2</span></button>
-            <button class="filter-pill" data-filter="security" type="button">Security &amp; Ops <span class="filter-count">2</span></button>
+            <button class="filter-pill" data-filter="security" type="button">Security &amp; Ops <span class="filter-count">3</span></button>
             <button class="filter-pill" data-filter="web" type="button">Web &amp; Platform <span class="filter-count">1</span></button>
           </div>
         </div>
@@ -308,7 +309,7 @@
           </article>
 
           <!-- 3. tier2-support -->
-          <article class="project-card span-2 accent-sky reveal" id="card-tier2-support" data-category="security" data-repo="tier2-support">
+          <article class="project-card span-3 accent-sky reveal" id="card-tier2-support" data-category="security" data-repo="tier2-support">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-content">
               <div class="card-top">
@@ -352,7 +353,7 @@
           </article>
 
           <!-- 4. tier-drop -->
-          <article class="project-card span-2 accent-violet reveal" id="card-tier-drop" data-category="security" data-repo="tier-drop">
+          <article class="project-card span-3 accent-violet reveal" id="card-tier-drop" data-category="security" data-repo="tier-drop">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-content">
               <div class="card-top">
@@ -395,7 +396,7 @@
           </article>
 
           <!-- 5. buddha-cms -->
-          <article class="project-card span-2 accent-teal reveal" id="card-buddha-cms" data-category="web" data-repo="buddha-cms">
+          <article class="project-card span-3 accent-teal reveal" id="card-buddha-cms" data-category="web" data-repo="buddha-cms">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-content">
               <div class="card-top">
@@ -433,6 +434,52 @@
               <div class="card-footer">
                 <a class="card-btn primary" href="https://pjlammertyn.github.io/buddha-cms/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
                 <a class="card-btn ghost" href="https://github.com/pjlammertyn/buddha-cms" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. db-vitals -->
+          <article class="project-card span-3 accent-amber reveal" id="card-db-vitals" data-category="security" data-repo="db-vitals">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8v-13"/><path d="M4 11.8c0 1.55 3.58 2.8 8 2.8"/><path d="M12.5 13h2l1.2-2.2 1.6 4.4 1.2-2.2H20"/></svg>
+                </div>
+                <div class="card-badges">
+                  <span class="tag tag-domain">Security &amp; Ops</span>
+                  <span class="tag tag-stack">Go + Lit · Read-Only</span>
+                </div>
+              </div>
+
+              <div class="card-heading-row">
+                <h3>db-vitals</h3>
+                <span class="updated-badge" data-updated="db-vitals">Active</span>
+              </div>
+
+              <p class="card-desc">
+                Agentless, security-first, read-only database performance monitor and diagnostic console for SQL Server and PostgreSQL with real-time bottleneck triage, active session profiling, blocking analysis, and historical incident playback.
+              </p>
+
+              <ul class="card-highlights">
+                <li>Zero-target-footprint, strictly read-only monitoring for SQL Server (On-Prem/Azure/RDS) and PostgreSQL (On-Prem/RDS/Cloud SQL/Azure)</li>
+                <li>1-second Active Session History (ASH) with 7-dimensional cross-filtering, blocking/deadlock triage &amp; synchronized incident playback</li>
+                <li>Fail-closed startup (TLS + auth/mTLS), SQL literal redaction, zero-secret custody, SQLite WAL + Zstd Parquet (90-day retention) &amp; AES-256-GCM at rest</li>
+                <li>14-day dynamic baseline alarms, FinOps right-sizing insights &amp; loopback-only audited read-only MCP server</li>
+              </ul>
+
+              <div class="chip-list" aria-label="Key technologies">
+                <span>SQL Server</span>
+                <span>PostgreSQL</span>
+                <span>1s ASH</span>
+                <span>Read-Only</span>
+                <span>Zstd Parquet</span>
+                <span>MCP Server</span>
+              </div>
+
+              <div class="card-footer">
+                <a class="card-btn primary" href="https://pjlammertyn.github.io/db-vitals/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
+                <a class="card-btn ghost" href="https://github.com/pjlammertyn/db-vitals" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
               </div>
             </div>
           </article>
@@ -484,16 +531,23 @@
               <div class="tier-label">
                 <span class="tier-num">02</span>
                 <div>
-                  <strong>Interoperability Spine</strong>
-                  <small>Clinical Messaging &amp; PHI Boundary</small>
+                  <strong>Data Spine &amp; Databases</strong>
+                  <small>Clinical Messaging, PHI &amp; DB Telemetry</small>
                 </div>
               </div>
-              <div class="tier-nodes">
+              <div class="tier-nodes tier-nodes-split">
                 <button class="arch-node" data-arch-node="joy-connect" role="option" aria-selected="false" type="button">
                   <span class="node-dot dot-azure"></span>
                   <span class="node-copy">
                     <strong>joy-connect</strong>
                     <span>HL7 v2 · FHIR R4/R5 · DICOM · File/API</span>
+                  </span>
+                </button>
+                <button class="arch-node" data-arch-node="db-vitals" role="option" aria-selected="false" type="button">
+                  <span class="node-dot dot-amber"></span>
+                  <span class="node-copy">
+                    <strong>db-vitals</strong>
+                    <span>Read-only SQL Server &amp; PostgreSQL vitals</span>
                   </span>
                 </button>
               </div>
@@ -676,6 +730,7 @@
           <li><a href="https://pjlammertyn.github.io/tier2-support/" target="_blank" rel="noopener noreferrer">tier2-support ↗</a></li>
           <li><a href="https://pjlammertyn.github.io/tier-drop/" target="_blank" rel="noopener noreferrer">tier-drop ↗</a></li>
           <li><a href="https://pjlammertyn.github.io/buddha-cms/" target="_blank" rel="noopener noreferrer">buddha-cms ↗</a></li>
+          <li><a href="https://pjlammertyn.github.io/db-vitals/" target="_blank" rel="noopener noreferrer">db-vitals ↗</a></li>
         </ul>
       </div>
 

@@ -75,6 +75,20 @@ const PROJECTS = {
     site: 'https://pjlammertyn.github.io/buddha-cms/',
     repo: 'https://github.com/pjlammertyn/buddha-cms',
   },
+  'db-vitals': {
+    badge: 'DATABASE OBSERVABILITY',
+    lang: 'Go + Lit · Read-Only',
+    summary:
+      'Agentless, security-first, read-only database performance monitor and diagnostic console for SQL Server and PostgreSQL with 1s ASH profiling and incident playback.',
+    kv: [
+      ['engines', 'SQL Server (On-Prem/Azure/RDS) · PostgreSQL'],
+      ['profiling', '1s ASH (7D filter) · waits · blocking · playback'],
+      ['hardening', 'fail-closed TLS/mTLS · literal redaction · RO SQL'],
+      ['storage', 'SQLite WAL + Zstd Parquet (90d) + read-only MCP'],
+    ],
+    site: 'https://pjlammertyn.github.io/db-vitals/',
+    repo: 'https://github.com/pjlammertyn/db-vitals',
+  },
 };
 
 const ARCH_DETAILS = {
@@ -90,7 +104,7 @@ const ARCH_DETAILS = {
     site: 'https://pjlammertyn.github.io/cow-fus/',
   },
   'joy-connect': {
-    kicker: 'Layer 02 · Interoperability Spine',
+    kicker: 'Layer 02 · Data Spine & Databases',
     title: 'joy-connect',
     desc: 'Routes and transforms clinical traffic across HL7 v2 (MLLP), FHIR R4/R5, DICOM (DIMSE/DICOMweb), File/VFS (local, SFTP, SMB with Kerberos), and HTTP/SOAP/GraphQL/gRPC in a pure-Go static binary.',
     boundary: 'Split-origin topology separates <code>engine</code>, <code>designer</code>, and <code>viewer</code> so authoring stays isolated from live PHI payloads.',
@@ -132,6 +146,17 @@ const ARCH_DETAILS = {
     accent: 'var(--teal)',
     jump: '#card-buddha-cms',
     site: 'https://pjlammertyn.github.io/buddha-cms/',
+  },
+  'db-vitals': {
+    kicker: 'Layer 02 · Data Spine & Databases',
+    title: 'db-vitals',
+    desc: 'Monitors SQL Server and PostgreSQL estates agentlessly with 1-second Active Session History, blocking/deadlock triage, dynamic 14-day baselines, and synchronized historical incident playback.',
+    boundary: 'Strictly read-only embedded SQL collectors with fail-closed TLS/mTLS startup and safe-by-default SQL literal redaction.',
+    invariant: 'Zero target database footprint and zero persisted secrets — credentials resolve only from env vars or <code>*_FILE</code>.',
+    accentRgb: '251, 191, 36',
+    accent: 'var(--amber)',
+    jump: '#card-db-vitals',
+    site: 'https://pjlammertyn.github.io/db-vitals/',
   },
 };
 
@@ -395,7 +420,7 @@ function initTopologyCanvas() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const labels = ['HL7 v2', 'FHIR R4/R5', 'DICOM', 'mTLS', 'E2EE', 'PC/SC', 'Tier 0–2', 'Git', 'SFTP', 'WebRTC'];
+  const labels = ['HL7 v2', 'FHIR R4/R5', 'DICOM', 'mTLS', 'E2EE', 'PC/SC', 'Tier 0–2', 'Git', 'SFTP', 'WebRTC', 'SQL / PG'];
   let w = 0;
   let h = 0;
   let dpr = 1;
