@@ -1,5 +1,698 @@
-<!DOCTYPE html>
-<html>
-  <head><title>PJ Lammertyn</title></head>
-  <body><h1>Hello, world!</h1></body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" id="meta-theme-color" />
+  <meta name="color-scheme" content="dark light" />
+  <title>PJ Lammertyn — Security-Opinionated Open-Source Healthcare &amp; Ops Tools</title>
+  <meta name="description" content="Pieter-Jan Lammertyn builds and shares security-opinionated, open-source tools primarily aimed at non-profit healthcare: Joy Connect, cow-fus, Tier2 Support, Tier-Drop, and Buddha-CMS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pjlammertyn.github.io/" />
+  <meta property="og:title" content="PJ Lammertyn — Open-Source Healthcare &amp; Security Engineering" />
+  <meta property="og:description" content="Security-opinionated, open-source tools primarily aimed at non-profit healthcare, though useful across hardened enterprise environments." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/1187178?v=4" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('pj-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          if (saved === 'light') {
+            var meta = document.getElementById('meta-theme-color');
+            if (meta) meta.setAttribute('content', '#f4f7fb');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="dot-grid"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="PJ Lammertyn home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M14 2.5L24.5 7V14.7C24.5 20.8 20 25 14 26.8C8 25 3.5 20.8 3.5 14.7V7L14 2.5Z" stroke="url(#navGrad)" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="14" cy="12" r="2.75" fill="#38bdf8"/>
+            <path d="M9.3 18.2C10.5 16.2 12.1 15.3 14 15.3C15.9 15.3 17.5 16.2 18.7 18.2" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="navGrad" x1="4" y1="3" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">PJ <span>Lammertyn</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#projects" data-nav-link>Projects</a>
+        <a href="#architecture" data-nav-link>Stack Map</a>
+        <a href="#principles" data-nav-link>Principles</a>
+        <a class="nav-github" href="https://github.com/pjlammertyn" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          <span>GitHub</span>
+          <span class="ext-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle dark/light theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction">
+      <canvas id="topology-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open-Source Engineering · Belgium</span>
+          </div>
+
+          <p class="hero-greeting">
+            <img class="hero-avatar" src="https://avatars.githubusercontent.com/u/1187178?v=4" alt="Pieter-Jan Lammertyn" width="36" height="36" loading="eager" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+            <span class="hero-avatar-fallback" aria-hidden="true">PJ</span>
+            <span>Hi there 👋 — <strong>Pieter-Jan Lammertyn</strong></span>
+          </p>
+
+          <h1 class="hero-title">
+            Security-opinionated tools for
+            <span class="gradient-text">non-profit healthcare</span>
+            &amp; hardened ops.
+          </h1>
+
+          <p class="hero-lead">
+            I build and share security-opinionated, open-source tools primarily aimed at non-profit healthcare, though many of them can be useful in other environments too.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>Explore Active Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/pjlammertyn?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span>All GitHub Repos</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/pjlammertyn/pjlammertyn/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+              <span>Profile README</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats" aria-label="Quick highlights">
+            <div class="stat-item">
+              <dt>Active Flagships</dt>
+              <dd>5</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Public Repos</dt>
+              <dd id="stat-public-repos">17</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Core Philosophy</dt>
+              <dd>Zero Lock-In</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Primary Stack</dt>
+              <dd>Go · Lit · JS</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Security Posture Console -->
+        <aside class="console-shell" id="hero-console" aria-label="Interactive project posture console">
+          <div class="console-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-title" id="console-cmd">$ pj inspect joy-connect</div>
+            <span class="console-live">READY</span>
+          </div>
+
+          <div class="console-tabs" role="tablist" aria-label="Inspect active project">
+            <button class="console-tab is-active" role="tab" aria-selected="true" data-console-tab="joy-connect" type="button">joy-connect</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-console-tab="cow-fus" type="button">cow-fus</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-console-tab="tier2-support" type="button">tier2-support</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-console-tab="tier-drop" type="button">tier-drop</button>
+            <button class="console-tab" role="tab" aria-selected="false" data-console-tab="buddha-cms" type="button">buddha-cms</button>
+          </div>
+
+          <div class="console-progress" aria-hidden="true">
+            <div class="console-progress-fill" id="console-progress-fill"></div>
+          </div>
+
+          <div class="console-body" role="tabpanel" id="console-panel" aria-live="polite">
+            <div class="console-meta-row">
+              <span class="console-badge" id="console-badge">HEALTHCARE INTEROP</span>
+              <span class="console-lang" id="console-lang">Go · Pure Static Binary</span>
+            </div>
+
+            <p class="console-summary" id="console-summary">
+              Healthcare integration engine unifying HL7 v2 (MLLP), FHIR R4/R5, DICOM, File (SFTP/SMB Kerberos), and HTTP/SOAP/GraphQL/gRPC workflows with split-origin PHI isolation.
+            </p>
+
+            <ul class="console-kv" id="console-kv">
+              <li><span class="kv-k">topology</span><span class="kv-v">engine / designer / viewer + mllp-proxy</span></li>
+              <li><span class="kv-k">sandbox</span><span class="kv-v">inprocess · wasm (wazero) · subprocess</span></li>
+              <li><span class="kv-k">storage</span><span class="kv-v">SQLite/PG + Zstd Parquet + AES-256-GCM</span></li>
+              <li><span class="kv-k">governance</span><span class="kv-v">RBAC · 4-eyes · hash-chained audit</span></li>
+            </ul>
+
+            <div class="console-footer">
+              <a class="console-link-primary" id="console-site-link" href="https://pjlammertyn.github.io/joy-connect/" target="_blank" rel="noopener noreferrer">Open project site ↗</a>
+              <a class="console-link-secondary" id="console-repo-link" href="https://github.com/pjlammertyn/joy-connect" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Active Projects Bento Grid -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Active Projects</span>
+            <h2 id="projects-heading">Open-source systems built for real clinical &amp; enterprise pressure.</h2>
+            <p class="section-subtitle">
+              From HL7/FHIR/DICOM message pipelines and tap-and-go clinical carts to hardened multi-VLAN remote support, zero-knowledge Tier 0–2 transfers, and schema-driven publishing.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-pill is-active" data-filter="all" type="button">All <span class="filter-count">5</span></button>
+            <button class="filter-pill" data-filter="healthcare" type="button">Healthcare <span class="filter-count">2</span></button>
+            <button class="filter-pill" data-filter="security" type="button">Security &amp; Ops <span class="filter-count">2</span></button>
+            <button class="filter-pill" data-filter="web" type="button">Web &amp; Platform <span class="filter-count">1</span></button>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="projects-grid" data-filtered="false">
+          <!-- 1. joy-connect -->
+          <article class="project-card span-3 accent-azure reveal" id="card-joy-connect" data-category="healthcare" data-repo="joy-connect">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg>
+                </div>
+                <div class="card-badges">
+                  <span class="tag tag-domain">Healthcare</span>
+                  <span class="tag tag-stack">Go · Pure Static Binary</span>
+                </div>
+              </div>
+
+              <div class="card-heading-row">
+                <h3>joy-connect</h3>
+                <span class="updated-badge" data-updated="joy-connect">Active</span>
+              </div>
+
+              <p class="card-desc">
+                Healthcare integration engine for HL7 v2 (MLLP), FHIR R4/R5, DICOM (DIMSE and DICOMweb), File (local, SFTP, SMB with Kerberos), and HTTP/SOAP/GraphQL/gRPC workflows.
+              </p>
+
+              <ul class="card-highlights">
+                <li>Isolated multi-binary PHI topology (<code>engine</code>, <code>designer</code>, <code>viewer</code>, and optional <code>mllp-proxy</code>)</li>
+                <li>Multi-stage Flow DAG with pooled Lua/JS, WASM (<code>wazero</code>), or subprocess sandboxes</li>
+                <li>Zstd Parquet archives with Bloom/trigram indexes, AES-256-GCM blobs &amp; hash-chained audit DB</li>
+                <li>Argon2id + TOTP/WebAuthn, OIDC/LDAP, immutable RBAC &amp; four-eyes approvals</li>
+              </ul>
+
+              <div class="chip-list" aria-label="Key technologies">
+                <span>HL7 v2 / MLLP</span>
+                <span>FHIR R4/R5</span>
+                <span>DICOM</span>
+                <span>SFTP / SMB-Krb5</span>
+                <span>Flow DAG</span>
+                <span>CGO_ENABLED=0</span>
+              </div>
+
+              <div class="card-footer">
+                <a class="card-btn primary" href="https://pjlammertyn.github.io/joy-connect/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
+                <a class="card-btn ghost" href="https://github.com/pjlammertyn/joy-connect" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. cow-fus -->
+          <article class="project-card span-3 accent-emerald reveal" id="card-cow-fus" data-category="healthcare" data-repo="cow-fus">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 12h4"/><circle cx="16.5" cy="12" r="2.2"/><path d="M12.5 8.8a5 5 0 0 1 0 6.4"/></svg>
+                </div>
+                <div class="card-badges">
+                  <span class="tag tag-domain">Healthcare</span>
+                  <span class="tag tag-stack">Go · Windows 10/11</span>
+                </div>
+              </div>
+
+              <div class="card-heading-row">
+                <h3>cow-fus</h3>
+                <span class="updated-badge" data-updated="cow-fus">Active</span>
+              </div>
+
+              <p class="card-desc">
+                Open-source Fast User Switching (FUS) for healthcare Computers on Wheels (COWs / WOWs).
+              </p>
+
+              <ul class="card-highlights">
+                <li>Self-hosted alternative to proprietary tap-and-go platforms without per-seat license lock-in</li>
+                <li>PC/SC smart card &amp; DESFire EV1 / MIFARE support via <code>winscard.dll</code> (keyboard-wedge disabled)</li>
+                <li>In-memory AES-256-GCM shift credential cache — plaintext passwords never hit disk or logs</li>
+                <li>Instant tap-to-lock, tap-to-switch &amp; 60-second one-time badge self-enrollment</li>
+              </ul>
+
+              <div class="chip-list" aria-label="Key technologies">
+                <span>PC/SC RFID/NFC</span>
+                <span>DESFire EV1</span>
+                <span>AES-256-GCM</span>
+                <span>COWs / WOWs</span>
+              </div>
+
+              <div class="card-footer">
+                <a class="card-btn primary" href="https://pjlammertyn.github.io/cow-fus/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
+                <a class="card-btn ghost" href="https://github.com/pjlammertyn/cow-fus" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. tier2-support -->
+          <article class="project-card span-2 accent-sky reveal" id="card-tier2-support" data-category="security" data-repo="tier2-support">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v6c0 5-3.4 8.6-8 10.2C7.4 20.6 4 17 4 12V6l8-3.2Z"/><path d="M9 12.2 11 14.2 15.2 10"/></svg>
+                </div>
+                <div class="card-badges">
+                  <span class="tag tag-domain">Security &amp; Ops</span>
+                  <span class="tag tag-stack">Go · Single Binary</span>
+                </div>
+              </div>
+
+              <div class="card-heading-row">
+                <h3>tier2-support</h3>
+                <span class="updated-badge" data-updated="tier2-support">Active</span>
+              </div>
+
+              <p class="card-desc">
+                Security-focused, self-hosted remote helpdesk console, mTLS control hub, and WebRTC relay for TailRemote, hardened for multi-VLAN enterprise networks.
+              </p>
+
+              <ul class="card-highlights">
+                <li>Only two firewall ports (<code>TCP 443</code> &amp; <code>UDP 3478</code>) with zero inbound endpoint ports</li>
+                <li>Dual-CA mTLS, OIDC PKCE + MFA / AD LDAPS &amp; OpenBao PAM credential isolation</li>
+                <li>Dual anti-self-approval maintenance windows, SHA-256 hash-chained audit &amp; Emergency Kill-Switch</li>
+              </ul>
+
+              <div class="chip-list" aria-label="Key technologies">
+                <span>Dual-CA mTLS</span>
+                <span>WebRTC Relay</span>
+                <span>TCP 443 / UDP 3478</span>
+                <span>OpenBao PAM</span>
+                <span>Kill-Switch</span>
+              </div>
+
+              <div class="card-footer">
+                <a class="card-btn primary" href="https://pjlammertyn.github.io/tier2-support/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
+                <a class="card-btn ghost" href="https://github.com/pjlammertyn/tier2-support" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. tier-drop -->
+          <article class="project-card span-2 accent-violet reveal" id="card-tier-drop" data-category="security" data-repo="tier-drop">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9.5" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 14.5v3"/></svg>
+                </div>
+                <div class="card-badges">
+                  <span class="tag tag-domain">Security &amp; Ops</span>
+                  <span class="tag tag-stack">Go + Hardened JS</span>
+                </div>
+              </div>
+
+              <div class="card-heading-row">
+                <h3>tier-drop</h3>
+                <span class="updated-badge" data-updated="tier-drop">Active</span>
+              </div>
+
+              <p class="card-desc">
+                Ephemeral, end-to-end encrypted transfer channel for privileged administrative workflows across Tier 0, Tier 1, and Tier 2.
+              </p>
+
+              <ul class="card-highlights">
+                <li>Every character and file is encrypted in the browser before leaving the device</li>
+                <li>Zero-knowledge in-memory ciphertext relay — never sees room name, password, or plaintext</li>
+                <li>Automatic 5-minute expiry for shared files and idle server rooms</li>
+              </ul>
+
+              <div class="chip-list" aria-label="Key technologies">
+                <span>Tier 0 / 1 / 2</span>
+                <span>Browser E2EE</span>
+                <span>Zero-Knowledge</span>
+                <span>5-Min TTL</span>
+              </div>
+
+              <div class="card-footer">
+                <a class="card-btn primary" href="https://pjlammertyn.github.io/tier-drop/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
+                <a class="card-btn ghost" href="https://github.com/pjlammertyn/tier-drop" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. buddha-cms -->
+          <article class="project-card span-2 accent-teal reveal" id="card-buddha-cms" data-category="web" data-repo="buddha-cms">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="project-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5 12 12l8-4.5L12 3Z"/><path d="M4 12.2 12 16.7l8-4.5"/><path d="M4 16.8 12 21.2l8-4.4"/></svg>
+                </div>
+                <div class="card-badges">
+                  <span class="tag tag-domain">Web &amp; Platform</span>
+                  <span class="tag tag-stack">Go + Lit · MIT</span>
+                </div>
+              </div>
+
+              <div class="card-heading-row">
+                <h3>buddha-cms</h3>
+                <span class="updated-badge" data-updated="buddha-cms">Active</span>
+              </div>
+
+              <p class="card-desc">
+                Security-opinionated, Git-backed, schema-driven Jamstack CMS and incremental static site generator.
+              </p>
+
+              <ul class="card-highlights">
+                <li>100% declarative YAML schemas, templates &amp; custom widgets — zero engine code changes</li>
+                <li>Light DOM Lit + <code>@lit-labs/signals</code> with incremental static site builds</li>
+                <li>CMS Studio with <code>Draft → Live</code> Git diffs; opt-in security tiers &amp; MIT licensed</li>
+              </ul>
+
+              <div class="chip-list" aria-label="Key technologies">
+                <span>Git-Backed</span>
+                <span>YAML Schemas</span>
+                <span>Lit + Signals</span>
+                <span>MIT License</span>
+              </div>
+
+              <div class="card-footer">
+                <a class="card-btn primary" href="https://pjlammertyn.github.io/buddha-cms/" target="_blank" rel="noopener noreferrer">Project Site <span aria-hidden="true">↗</span></a>
+                <a class="card-btn ghost" href="https://github.com/pjlammertyn/buddha-cms" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Stack Map -->
+    <section class="section section-alt" id="architecture" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Stack Map</span>
+            <h2 id="arch-heading">How every tool fits into a hardened healthcare environment.</h2>
+            <p class="section-subtitle">
+              Click any node to inspect its trust boundary, protocol surface, and core security invariant across clinical, integration, privileged operations, and web layers.
+            </p>
+          </div>
+        </div>
+
+        <div class="arch-layout reveal">
+          <div class="arch-diagram" role="listbox" aria-label="Architecture layers and tools">
+            <div class="arch-tier">
+              <div class="tier-label">
+                <span class="tier-num">01</span>
+                <div>
+                  <strong>Clinical Floor</strong>
+                  <small>Shared Carts &amp; Workstations</small>
+                </div>
+              </div>
+              <div class="tier-nodes">
+                <button class="arch-node is-active" data-arch-node="cow-fus" role="option" aria-selected="true" type="button">
+                  <span class="node-dot dot-emerald"></span>
+                  <span class="node-copy">
+                    <strong>cow-fus</strong>
+                    <span>PC/SC badge tap-and-go FUS</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-connector" aria-hidden="true">
+              <span></span>
+              <small>Authenticated sessions &amp; clinical workflows</small>
+              <span></span>
+            </div>
+
+            <div class="arch-tier">
+              <div class="tier-label">
+                <span class="tier-num">02</span>
+                <div>
+                  <strong>Interoperability Spine</strong>
+                  <small>Clinical Messaging &amp; PHI Boundary</small>
+                </div>
+              </div>
+              <div class="tier-nodes">
+                <button class="arch-node" data-arch-node="joy-connect" role="option" aria-selected="false" type="button">
+                  <span class="node-dot dot-azure"></span>
+                  <span class="node-copy">
+                    <strong>joy-connect</strong>
+                    <span>HL7 v2 · FHIR R4/R5 · DICOM · File/API</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-connector" aria-hidden="true">
+              <span></span>
+              <small>Zero-inbound admin &amp; ephemeral Tier 0–2 bridging</small>
+              <span></span>
+            </div>
+
+            <div class="arch-tier">
+              <div class="tier-label">
+                <span class="tier-num">03</span>
+                <div>
+                  <strong>Privileged Ops &amp; Support</strong>
+                  <small>Multi-VLAN Enterprise Tiering</small>
+                </div>
+              </div>
+              <div class="tier-nodes tier-nodes-split">
+                <button class="arch-node" data-arch-node="tier2-support" role="option" aria-selected="false" type="button">
+                  <span class="node-dot dot-sky"></span>
+                  <span class="node-copy">
+                    <strong>tier2-support</strong>
+                    <span>TailRemote console, mTLS &amp; relay</span>
+                  </span>
+                </button>
+                <button class="arch-node" data-arch-node="tier-drop" role="option" aria-selected="false" type="button">
+                  <span class="node-dot dot-violet"></span>
+                  <span class="node-copy">
+                    <strong>tier-drop</strong>
+                    <span>Ephemeral E2EE Tier 0–2 channel</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-connector" aria-hidden="true">
+              <span></span>
+              <small>Git-backed declarative publishing outside clinical core</small>
+              <span></span>
+            </div>
+
+            <div class="arch-tier">
+              <div class="tier-label">
+                <span class="tier-num">04</span>
+                <div>
+                  <strong>Web Publishing</strong>
+                  <small>Static Output &amp; Schema Governance</small>
+                </div>
+              </div>
+              <div class="tier-nodes">
+                <button class="arch-node" data-arch-node="buddha-cms" role="option" aria-selected="false" type="button">
+                  <span class="node-dot dot-teal"></span>
+                  <span class="node-copy">
+                    <strong>buddha-cms</strong>
+                    <span>Git-backed Jamstack CMS &amp; SSG</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="arch-inspector" id="arch-inspector" aria-live="polite">
+            <span class="inspector-kicker" id="insp-kicker">Layer 01 · Clinical Floor</span>
+            <h3 id="insp-title">cow-fus</h3>
+            <p class="inspector-desc" id="insp-desc">
+              Swaps clinician sessions on shared hospital Computers on Wheels (COWs / WOWs) using physical PC/SC RFID/NFC readers — replacing slow 10–30s Windows profile switches without keyboard-wedge risks.
+            </p>
+            <div class="inspector-grid">
+              <div class="inspector-box">
+                <span class="ibox-label">Trust Boundary</span>
+                <p id="insp-boundary">Physical smart card reader only (<code>winscard.dll</code>); keyboard-wedge input disabled.</p>
+              </div>
+              <div class="inspector-box">
+                <span class="ibox-label">Key Invariant</span>
+                <p id="insp-invariant">Shift credentials stay AES-256-GCM encrypted in memory — never written to disk or logs.</p>
+              </div>
+            </div>
+            <div class="inspector-actions">
+              <a class="card-btn primary" id="insp-jump" href="#card-cow-fus">Jump to project card</a>
+              <a class="card-btn ghost" id="insp-site" href="https://pjlammertyn.github.io/cow-fus/" target="_blank" rel="noopener noreferrer">Project Site ↗</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Principles -->
+    <section class="section" id="principles" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">Design Ethos</span>
+            <h2 id="principles-heading">Security-opinionated by default, pragmatic in operations.</h2>
+            <p class="section-subtitle">
+              Shared engineering patterns repeated across every repository — designed for small teams protecting sensitive clinical and administrative environments.
+            </p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card reveal">
+            <span class="p-icon p-azure" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>
+            </span>
+            <h3>Minimal Attack Surface</h3>
+            <p>Single static Go binaries, minimal firewall footprints (like <code>TCP 443</code> + <code>UDP 3478</code>), and zero unnecessary runtime dependencies keep patching and deployment straightforward.</p>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="p-icon p-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+            </span>
+            <h3>Cryptographic Isolation</h3>
+            <p>Split-origin PHI separation, dual-CA mTLS, AES-256-GCM in-memory credential and blob encryption, and browser-side E2EE ensure sensitive data never leaks across boundaries.</p>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="p-icon p-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22c5.5-2 8-5.5 8-11V5l-8-3-8 3v6c0 5.5 2.5 9 8 11z"/></svg>
+            </span>
+            <h3>Tamper-Evident Governance</h3>
+            <p>Hash-chained audit trails, RBAC separation of duties, four-eyes approvals, dual anti-self-approval maintenance windows, and emergency kill-switches make accountability built-in.</p>
+          </article>
+
+          <article class="principle-card reveal">
+            <span class="p-icon p-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </span>
+            <h3>Built for Non-Profit Care</h3>
+            <p>Self-hosted, transparent, and open-source — helping non-profit hospitals and IT teams modernize workflows without vendor lock-in or punitive per-seat licensing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Strip -->
+    <section class="section cta-section" aria-label="Explore GitHub repositories">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-copy">
+            <span class="eyebrow">Explore Everything</span>
+            <h2>Browse all public repositories &amp; follow ongoing releases.</h2>
+            <p>Every flagship above is actively developed in the open on GitHub alongside utilities, experiments, and live documentation pages.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://github.com/pjlammertyn?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span>Browse All Repositories</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/pjlammertyn/pjlammertyn/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+              <span>View Source README</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-id">
+          <img class="footer-avatar" src="https://avatars.githubusercontent.com/u/1187178?v=4" alt="Pieter-Jan Lammertyn" width="40" height="40" loading="lazy" onerror="this.style.display='none'" />
+          <div>
+            <strong>Pieter-Jan Lammertyn</strong>
+            <span>@pjlammertyn · Belgium</span>
+          </div>
+        </div>
+        <p>Security-opinionated, open-source tools primarily aimed at non-profit healthcare — useful wherever hardened, self-hosted engineering matters.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Active Projects</h4>
+        <ul>
+          <li><a href="https://pjlammertyn.github.io/joy-connect/" target="_blank" rel="noopener noreferrer">joy-connect ↗</a></li>
+          <li><a href="https://pjlammertyn.github.io/cow-fus/" target="_blank" rel="noopener noreferrer">cow-fus ↗</a></li>
+          <li><a href="https://pjlammertyn.github.io/tier2-support/" target="_blank" rel="noopener noreferrer">tier2-support ↗</a></li>
+          <li><a href="https://pjlammertyn.github.io/tier-drop/" target="_blank" rel="noopener noreferrer">tier-drop ↗</a></li>
+          <li><a href="https://pjlammertyn.github.io/buddha-cms/" target="_blank" rel="noopener noreferrer">buddha-cms ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Links</h4>
+        <ul>
+          <li><a href="https://github.com/pjlammertyn" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a></li>
+          <li><a href="https://github.com/pjlammertyn?tab=repositories" target="_blank" rel="noopener noreferrer">All Repositories ↗</a></li>
+          <li><a href="https://github.com/pjlammertyn/pjlammertyn/blob/main/README.md" target="_blank" rel="noopener noreferrer">Source README ↗</a></li>
+          <li><a href="https://pjlammertyn.github.io/">pjlammertyn.github.io</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
 </html>
